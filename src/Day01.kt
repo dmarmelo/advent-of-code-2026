@@ -8,23 +8,43 @@ fun main() {
         return input.entries
             .sortedByDescending { it.value }
             .take(3)
-            .map { it.key }
-            .product()
+            .productOf { it.key }
     }
 
     fun part2(input: Map<Int, Int>): Int {
         return input.entries
             .sortedBy { it.value }
             .take(3)
-            .map { it.key }
-            .product()
+            .productOf { it.key }
     }
 
     // Test if implementation meets criteria from the description, like:
     //check(part1(listOf("test_input")) == 1)
 
     // Or read a large test input from the `src/Day01_test.txt` file:
-    val testInput = readInput("Day01_test").parseInput()
+    val testInput = """
+        57
+        57
+        55
+        57
+        76
+        78
+        57
+        45
+        43
+        78
+        43
+        76
+        43
+        78
+        57
+        45
+        57
+        76
+        43
+        43
+        76
+    """.trimIndent().lines().parseInput()
     check(part1(testInput) == 186276)
     check(part2(testInput) == 193050)
 

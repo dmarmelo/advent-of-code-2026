@@ -1,5 +1,6 @@
 import java.math.BigInteger
 import java.security.MessageDigest
+import kotlin.experimental.ExperimentalTypeInference
 import kotlin.io.path.Path
 import kotlin.io.path.readText
 
@@ -23,8 +24,19 @@ fun Any?.println() = println(this)
 fun Sequence<Int>.product(): Int =
     reduce { acc, item -> acc * item }
 
+fun Sequence<Long>.product(): Long =
+    reduce { acc, item -> acc * item }
+
 fun Iterable<Int>.product(): Int =
     reduce { acc, item -> acc * item }
 
 fun Iterable<Long>.product(): Long =
     reduce { acc, item -> acc * item }
+
+inline fun <T> Iterable<T>.productOf(selector: (T) -> Int): Int =
+    fold(1) { acc, item -> acc * selector(item) }
+
+@OptIn(ExperimentalTypeInference::class)
+@OverloadResolutionByLambdaReturnType
+inline fun <T> Iterable<T>.productOf(selector: (T) -> Long): Long =
+    fold(0) { acc, item -> acc * selector(item) }
